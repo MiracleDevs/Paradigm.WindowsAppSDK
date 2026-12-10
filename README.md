@@ -40,23 +40,54 @@ Comprehensive documentation for the Paradigm.WindowsAppSDK framework is availabl
 | ViewModels              | [![NuGet](https://img.shields.io/nuget/v/Paradigm.WindowsAppSDK.ViewModels.svg)](https://www.nuget.org/packages/Paradigm.WindowsAppSDK.ViewModels/)                                           | `Install-Package Paradigm.WindowsAppSDK.ViewModels`                      |
 | XAML                    | [![NuGet](https://img.shields.io/nuget/v/Paradigm.WindowsAppSDK.Xaml.svg)](https://www.nuget.org/packages/Paradigm.WindowsAppSDK.Xaml/)                                                       | `Install-Package Paradigm.WindowsAppSDK.Xaml`                            |
 
-## Nuget publish process
+## Publishing NuGet packages
 
-After modifying the solution you can change the version by executing
+The [Publish NuGet packages workflow](./.github/workflows/publish.yml) runs when
+you push a `v*` tag. The tagged commit must be on `main`, and the tag must match
+the `<Version>` of every release library.
 
-```shell
-$ cd ./build
-$ ./increment.version.sh "1.1.0" "1.1.1"
-```
+### One-time setup
 
-where the first argument ("1.1.0") is the current version and the second one ("1.1.1") is the new version number.
+Set the GitHub Actions secret `NUGET_USER` to the NuGet.org profile name for the
+publishing account. The secret can be set on the repository or in its `release`
+environment. The publish job uses GitHub OIDC to obtain a temporary API key.
 
-To publish to nuget you need to execute the following script
+Create a [NuGet.org trusted publishing policy](https://learn.microsoft.com/en-us/nuget/nuget-org/trusted-publishing)
+for repository owner `MiracleDevs`, repository `Paradigm.WindowsAppSDK`, workflow
+file `publish.yml`, and environment `release`. Choose the package owner and scopes
+that allow publishing the release libraries.
 
-```shell
-$ cd ./build
-$ ./publish.nuget.sh "{nuget-secret-key}"
-```
+### Release a version
+
+1. Update `<Version>` in all release libraries. To bump from `1.6.0` to `1.6.1`,
+   run `(cd build && bash ./increment.version.sh 1.6.0 1.6.1)` from the repository
+   root in Bash.
+2. Merge the version changes into `main`.
+3. Create the release tag. If the tip of `main` is the commit you want to release,
+   fetch it and tag `origin/main`.
+
+   ```sh
+   git fetch origin
+   git tag v1.6.1 origin/main
+   ```
+
+   To tag a specific commit on `main`, use its SHA.
+
+   ```sh
+   git tag v1.6.1 RELEASE_COMMIT_SHA
+   ```
+
+4. Push the tag.
+
+   ```sh
+   git push origin v1.6.1
+   ```
+
+The workflow builds the solution on Windows in Release configuration and runs
+the tests before publishing. The [package allowlist](./build/prepare-release.ps1)
+limits publishing to the 13 release libraries and validates each package ID and
+version. The sample app and test projects are excluded. NuGet versions that
+already exist are skipped so a partially completed release can be retried.
 
 ## Change log
 
