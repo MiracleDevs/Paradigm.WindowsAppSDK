@@ -11,7 +11,7 @@
     <NavigationView IsSettingsVisible="False" IsPaneToggleButtonVisible="False" IsBackButtonVisible="Collapsed"
                     SelectionChanged="OnNavigationViewSelectionChanged">
         <NavigationView.MenuItems>
-            <Image Source="/Assets/menu.png" MaxHeight="100" Stretch="Uniform" Margin="0 10" />
+            <Image Source="/Assets/logo.png" MaxHeight="100" Stretch="Uniform" Margin="0 10" />
 
             <NavigationViewItem Icon="Home" Content="Home" IsSelected="True" Tag="Home" />
             

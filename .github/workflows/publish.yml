@@ -36,9 +36,7 @@ jobs:
       - name: Set up .NET
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: |
-            9.0.x
-            10.0.x
+          dotnet-version: 11.0.x
 
       - name: Validate release version
         run: ./build/prepare-release.ps1 -Tag $env:GITHUB_REF_NAME -ValidateVersionOnly
@@ -79,7 +77,7 @@ jobs:
       - name: Set up .NET
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 10.0.x
+          dotnet-version: 11.0.x
 
       - name: NuGet login (OIDC)
         uses: NuGet/login@v1
