@@ -1,5 +1,9 @@
 # Change log
 
+Version `1.7.0`
+
+- Upgrade to use NET11.
+
 Version `1.6.0`
 
 - Updated Microsoft.WindowsAppSDK and libraries.
